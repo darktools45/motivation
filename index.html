@@ -20,10 +20,10 @@ body {
     justify-content: center;
     padding: 20px;
     font-family: 'Vazirmatn', Tahoma, sans-serif;
-    color: #fff;
+    color: white;
     background:
-      radial-gradient(circle at 50% 10%, #302415, transparent 40%),
-      linear-gradient(145deg, #08080c, #17131d, #08080c);
+        radial-gradient(circle at 50% 10%, #302415, transparent 40%),
+        linear-gradient(145deg, #08080c, #17131d, #08080c);
     overflow-x: hidden;
 }
 
@@ -33,11 +33,11 @@ body {
     inset: 0;
     pointer-events: none;
     background-image:
-      radial-gradient(1px 1px at 15% 20%, white, transparent),
-      radial-gradient(1px 1px at 80% 30%, #e8c77b, transparent),
-      radial-gradient(1px 1px at 40% 75%, white, transparent),
-      radial-gradient(1px 1px at 90% 85%, #e8c77b, transparent),
-      radial-gradient(1px 1px at 55% 50%, white, transparent);
+        radial-gradient(1px 1px at 15% 20%, white, transparent),
+        radial-gradient(1px 1px at 80% 30%, #e8c77b, transparent),
+        radial-gradient(1px 1px at 40% 75%, white, transparent),
+        radial-gradient(1px 1px at 90% 85%, #e8c77b, transparent),
+        radial-gradient(1px 1px at 55% 50%, white, transparent);
     animation: twinkle 4s infinite alternate;
 }
 
@@ -48,7 +48,6 @@ body {
 
 /* کارت اصلی */
 .card {
-    position: relative;
     width: 100%;
     max-width: 700px;
     padding: 50px 25px;
@@ -83,11 +82,7 @@ h1 {
     line-height: 1.9;
     font-weight: 700;
     background: linear-gradient(
-        90deg,
-        #bd934b,
-        #fff0bd,
-        #d7ad5c,
-        #fff0bd
+        90deg, #bd934b, #fff0bd, #d7ad5c, #fff0bd
     );
     background-size: 200% auto;
     color: transparent;
@@ -105,10 +100,7 @@ h1 {
     height: 1px;
     margin: 25px auto;
     background: linear-gradient(
-        90deg,
-        transparent,
-        #e8c77b,
-        transparent
+        90deg, transparent, #e8c77b, transparent
     );
 }
 
@@ -132,6 +124,9 @@ h1 {
     font-weight: 500;
     color: #fff4dc;
     text-shadow: 0 0 18px rgba(232,199,123,.2);
+}
+
+.quote-animation {
     animation: quoteIn .8s ease both;
 }
 
@@ -154,7 +149,9 @@ button {
     padding: 13px 30px;
     border: 1px solid #f0d79c;
     border-radius: 50px;
-    background: linear-gradient(110deg, #bd934b, #fff0bd, #d7ad5c);
+    background: linear-gradient(
+        110deg, #bd934b, #fff0bd, #d7ad5c
+    );
     color: #21180a;
     font-family: inherit;
     font-size: 15px;
@@ -185,7 +182,7 @@ button:active {
 
 <div class="stars"></div>
 
-<div class="card">
+<main class="card">
 
     <div class="ornament">✦ ✧ ✦</div>
 
@@ -202,13 +199,14 @@ button:active {
     </p>
 
     <div class="quote-box">
+        <p id="quote" class="quo
 
-<p id="quote">
+te-animation" aria-live="polite">
             هر طلوع، فرصتی تازه برای ساختن روزی بهتر است.
         </p>
     </div>
 
-    <button onclick="newQuote()">
+    <button id="nextButton" type="button">
         یک جمله‌ی دیگر
     </button>
 
@@ -216,10 +214,9 @@ button:active {
         یک پیام تازه، برای هر بار که به آن نیاز داری
     </div>
 
-</div>
+</main>
 
 <script>
-
 const quotes = [
     "هر طلوع، فرصتی تازه برای ساختن روزی بهتر است.",
     "آرام پیش برو؛ حتی قدم‌های کوچک هم تو را جلو می‌برند.",
@@ -243,26 +240,36 @@ const quotes = [
     "هنوز فرصت‌های زیبای زیادی در راه توست."
 ];
 
-let previous = 0;
+let previousIndex = 0;
+
+const quoteElement = document.getElementById("quote");
+const nextButton = document.getElementById("nextButton");
 
 function newQuote() {
-    let random;
+
+    let randomIndex;
 
     do {
-        random = Math.floor(Math.random() * quotes.length);
-    } while (random === previous);
+        randomIndex = Math.floor(Math.random() * quotes.length);
+    } while (randomIndex === previousIndex);
 
-    previous = random;
+    previousIndex = randomIndex;
 
-    const quote = document.getElementById("quote");
+    // حذف و اجرای دوباره افکت
+    quoteElement.classList.remove("quote-animation");
 
-    quote.style.animation = "none";
-    void quote.offsetWidth;
+    // شروع دوباره انیمیشن
+    void quoteElement.offsetWidth;
 
-    quote.textContent = quotes[random];
+    // نمایش جمله جدید
+    quoteElement.textContent = quotes[randomIndex];
 
-    quote.style.animation = "quoteIn .8s ease both";
+    // اجرای افکت
+    quoteElement.classList.add("quote-animation");
 }
+
+// اتصال دکمه به تابع
+nextButton.addEventListener("click", newQuote);
 
 </script>
 
