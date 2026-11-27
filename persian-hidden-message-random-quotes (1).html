@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پیامی برای تو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box}
+:root{--gold:#d9b66d;--pale:#f2dfb0}
+body{margin:0;min-height:100vh;background:#080807;color:#f5eedf;font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+#stars{position:fixed;inset:0;pointer-events:none}
+.glow{position:fixed;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#b58a3b20 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+.card{width:min(100%,540px);text-align:center;position:relative;padding:clamp(26px,7vw,52px) 24px;border:1px solid #b9944b40;background:linear-gradient(160deg,#15130fba,#080807dd);border-radius:24px;box-shadow:0 0 60px #bd963515;backdrop-filter:blur(7px)}
+.ornament{color:var(--gold);font-size:22px;opacity:.8;letter-spacing:12px;margin-bottom:20px}
+.intro{font-weight:300;font-size:clamp(17px,4.5vw,22px);color:#d8d0c0;line-height:2;opacity:0;transform:translateY(12px);animation:fadeUp 1.2s .3s forwards}
+button{font-family:inherit;margin-top:28px;padding:12px 28px;background:transparent;border:1px solid #b9944b88;color:var(--pale);border-radius:40px;font-size:15px;cursor:pointer;transition:.3s}
+button:hover{background:#b9944b15;box-shadow:0 0 25px #b9944b22;transform:translateY(-2px)}
+.quote{min-height:180px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:clamp(23px,6vw,35px);line-height:2;color:#f5dfad;text-shadow:0 0 20px #c39b4b20;opacity:0;transform:translateY(12px);transition:opacity .65s,transform .65s}
+.quote.visible{opacity:1;transform:translateY(0)}
+.rule{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto}
+.particle{position:absolute;width:2px;height:2px;background:#d7b66d;border-radius:50%;box-shadow:0 0 7px #d7b66d;animation:float linear infinite;opacity:.5}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%{transform:translateY(20px);opacity:0}20%{opacity:.5}100%{transform:translateY(-110vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow"></div>
+<div class="wrap"><main class="card">
+<div class="ornament">✦　✧　✦</div>
+<div class="intro" id="intro">گاهی فقط یک جمله کافیه تا یادت بیاد...<br>چقدر می‌تونی ادامه بدی.</div>
+<div class="rule"></div>
+<div class="quote" id="quote" aria-live="polite"></div>
+<button id="next">یک پیام برای من</button>
+</main></div>
+<script>
+(()=>{
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:100},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.2,a:Math.random()*.5+.1,v:Math.random()*.003+.001}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.v;if(s.a>.7||s.a<.1)s.v*=-1;ctx.fillStyle=`rgba(217,182,109,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
+resize();draw();addEventListener('resize',resize);
+const quotes=[
+'تو هنوز به تمام چیزهایی که می‌تونی تبدیل بشی، تبدیل نشدی.',
+'هیچ قدم کوچکی بی‌ارزش نیست؛ همین قدم‌ها تو رو به مقصد می‌رسونن.',
+'قرار نیست همیشه قوی باشی؛ فقط هر وقت خسته شدی، به خودت فرصت بده و دوباره شروع کن.',
+'خودت رو با دیروزت مقایسه کن، نه با مسیر دیگران.',
+'شاید راه طولانی باشه، اما تو از پسِ قدم بعدی برمیای.',
+'به خودت فرصت بده؛ رشد کردن زمان می‌بره.',
+'روزهای سخت، تمام داستان زندگی تو نیستن.',
+'برای رویاهایی که داری، ارزش تلاش کردن رو داری.',
+'گاهی شروع دوباره، شجاعانه‌ترین کاریه که می‌تونی انجام بدی.',
+'لازم نیست همه جواب‌ها رو همین امروز بدونی؛ فقط قدم بعدی رو بردار.',
+'به توانایی‌هایی که هنوز کشف نکردی، فرصت بده.',
+'یک روز به خودت بابت ادامه دادن در همین روزها افتخار می‌کنی.',
+'آروم پیش رفتن هم پیش رفتنه؛ عجله نکن.',
+'تو بیشتر از چیزی که در لحظه‌های سخت باور می‌کنی، توانمندی.',
+'هیچ‌وقت برای ساختن نسخه بهتر خودت دیر نیست.',
+'امروز می‌تونه شروع یک اتفاق خوب باشه.',
+'به مسیرت وفادار بمون؛ حتی وقتی نتیجه هنوز دیده نمی‌شه.',
+'هر روز لازم نیست عالی باشه؛ همین که تلاش می‌کنی ارزشمنده.',
+'از اشتباهاتت درس بگیر، اما اجازه نده تعریف تو بشن.',
+'زندگی هنوز فرصت‌های قشنگی برای غافلگیر کردنت داره.'
+];
+let last=-1;
+const q=document.getElementById('quote'),button=document.getElementById('next');
+button.addEventListener('click',()=>{
+let index;do{index=Math.floor(Math.random()*quotes.length)}while(index===last);
+last=index;q.classList.remove('visible');
+setTimeout(()=>{q.textContent=quotes[index];q.classList.add('visible')},250);
+button.textContent='یک جمله دیگه';
+});
+})();
+</script>
+</body>
+</html>
